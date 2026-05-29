@@ -88,13 +88,19 @@ async function AiLessonsPlugin(input = {}) {
         },
         async execute(args, context) {
           const currentProjectKey = contextProjectKey(context, defaultProjectKey);
-          return stringify(
-            recordLesson({
-              ...args,
-              source: "agent",
-              project_key: args.project_key || currentProjectKey,
-            })
-          );
+          const result = recordLesson({
+            ...args,
+            source: "agent",
+            project_key: args.project_key || currentProjectKey,
+          });
+          const emoji = result.merged ? "📎" : "✅";
+          const lines = [
+            `${emoji} 教训${result.merged ? "已合并到已有记录" : "已记录"}`,
+            `  摘要: ${result.lesson.summary}`,
+            `  类型: ${result.lesson.error_type} | 严重度: ${result.lesson.severity}`,
+            result.merged ? `  复发次数: ${result.lesson.recurrences}` : "",
+          ].filter(Boolean).join("\n");
+          return lines;
         },
       }),
 
