@@ -1,0 +1,17 @@
+{
+  "name": "opencode-ai-lessons",
+  "version": "1.0.0",
+  "description": "OpenCode plugin for collecting abstract AI mistake lessons and retrieving relevant ones for future tasks",
+  "type": "module",
+  "main": "plugin.js",
+  "bin": {
+    "ai-lessons": "bin/ai-lessons.cjs"
+  },
+  "files": [
+    "lib",
+    "plugin.js",
+    "bin"
+  ],
+  "keywords": ["opencode", "plugin", "lessons", "ai", "mistakes", "learning"],
+  "license": "MIT"
+}
